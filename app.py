@@ -39,8 +39,15 @@ if submitted:
     data = pd.get_dummies(data).reindex(columns=model.feature_names_in_, fill_value=0).astype(float)
     numerical_cols = list(scaler.feature_names_in_)
     data[numerical_cols] = scaler.transform(data[numerical_cols])
-    probability = model.predict_proba(data)[0, 1]
+   probability = model.predict_proba(data)[0, 1]
     prediction = int(probability >= 0.15)
+
     st.metric("Predicted approval probability", f"{probability:.2%}")
-    st.write("Predicted outcome:", "Approved" if prediction else "Denied")
-    st.caption("Classification threshold: 15%, as selected in the notebook.")
+
+    if prediction == 1:
+        st.info("Model classification: Above approval threshold")
+    else:
+        st.warning("Model classification: Below approval threshold")
+
+    st.caption("Classification threshold: 15%")
+    st.caption("Actual loan approval is not guaranteed.")
