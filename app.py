@@ -4,8 +4,12 @@ import pandas as pd
 import streamlit as st
 
 folder = Path(__file__).parent
-with open(folder / "my_model.pkl", "rb") as file:
-    model = pickle.load(file)
+with open("my_model.pkl", "rb") as file:
+    saved_data = pickle.load(file)
+
+model = saved_data["model"]
+threshold = saved_data["threshold"]
+
 with open(folder / "scaler.pkl", "rb") as file:
     scaler = pickle.load(file)
 
@@ -40,7 +44,7 @@ if submitted:
     numerical_cols = list(scaler.feature_names_in_)
     data[numerical_cols] = scaler.transform(data[numerical_cols])
     probability = model.predict_proba(data)[0, 1]
-    prediction = int(probability >= 0.15)
+    prediction = int(probability >= threshold)
 
     st.metric("Predicted approval probability", f"{probability:.2%}")
 
