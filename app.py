@@ -39,7 +39,7 @@ if submitted:
     data = pd.get_dummies(data).reindex(columns=model.feature_names_in_, fill_value=0).astype(float)
     numerical_cols = list(scaler.feature_names_in_)
     data[numerical_cols] = scaler.transform(data[numerical_cols])
-   probability = model.predict_proba(data)[0, 1]
+    probability = model.predict_proba(data)[0, 1]
     prediction = int(probability >= 0.15)
 
     st.metric("Predicted approval probability", f"{probability:.2%}")
