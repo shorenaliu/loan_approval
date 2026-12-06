@@ -3,6 +3,20 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+st.set_page_config(
+    page_title="Loan Approval Scoring Dashboard",
+    layout="wide"
+)
+
+st.title("Loan Approval Scoring Dashboard")
+st.write("BUS 458 Interactive Decision Tool")
+
+st.divider()
+
+st.header("Applicant Financial Profile")
+
+col1, col2, col3 = st.columns(3)
+
 folder = Path(__file__).parent
 with open("my_model.pkl", "rb") as file:
     saved_data = pickle.load(file)
